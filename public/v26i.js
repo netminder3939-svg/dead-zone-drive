@@ -153,6 +153,7 @@ async function syncNow(){
           P._seen=Object.assign({},P._seen||{});P._seen[u]=peerRev;
           if(ld.action==='adopt'){
             ['res','troops','world','dr26','tiles','stats','badges','pipeUnlock26','sync26','stronghold','lvl','xp','sp','skills','contrib','marchDone','marchPaid','claimDay','hp','inv','equip','killed','quests','cards','cls'].forEach(function(k){if(o[k]!==undefined)P[k]=JSON.parse(JSON.stringify(o[k]));});
+            P.raidLoot=Object.assign({},(o&&o.raidLoot)||{},P.raidLoot||{});
             if(P.sync26)delete P.sync26.heldLinked;
             P._userEdit=(P._userBase|0)+1;Gref.sync26Pending=true;
             if(typeof CS!=='undefined'){CS.report='Loaded the progress from your other device. Saving it on this device…';CS.status=CS.report;CS.why=[ld.why,'peerrev='+peerRev,'local='+(P._rev||0)].join(' ');}
@@ -176,6 +177,7 @@ async function syncNow(){
         if(result.adopt){
           const src=result.local,keepUid=P.uid,keepAcct=P.acct,keepAlias=P.alias;
           ['res','troops','world','dr26','tiles','stats','badges','pipeUnlock26','sync26','stronghold','lvl','xp','sp','skills','contrib','marchDone','marchPaid','claimDay','hp','inv','equip','killed','quests','cards','cls'].forEach(function(k){if(src[k]!==undefined)P[k]=src[k];});
+          P.raidLoot=Object.assign({},(src&&src.raidLoot)||{},P.raidLoot||{});
           P.hp=confirmedHp(src.hp|0,savedAt);
           P._rev=result.rev;P._ackedRev=result.rev;P._handoff=1;P._userBase=P._userEdit|0;P.uid=keepUid;if(keepAcct)P.acct=keepAcct;if(keepAlias)P.alias=keepAlias;if(src._tab)P._tab=src._tab;
           changed=false;try{save();}catch(e){}
@@ -185,6 +187,7 @@ async function syncNow(){
         if(result.wrote){
           const src=result.local,keepUid=P.uid,keepAcct=P.acct,keepAlias=P.alias;
           ['res','troops','world','dr26','tiles','stats','badges','pipeUnlock26','sync26','stronghold','lvl','xp','sp','skills','contrib','marchDone','marchPaid','claimDay','hp','inv','equip','killed','quests','cards','cls'].forEach(function(k){if(src[k]!==undefined)P[k]=src[k];});
+          P.raidLoot=Object.assign({},(src&&src.raidLoot)||{},P.raidLoot||{});
           P._rev=result.rev;P._savedAt=src._savedAt;P._ackedRev=result.rev;P._handoff=1;P._userBase=src._userBase|0;P.uid=keepUid;if(keepAcct)P.acct=keepAcct;if(keepAlias)P.alias=keepAlias;if(src._tab)P._tab=src._tab;
           changed=false;Gref._hpSkipUpload=false;try{save();}catch(e){}
           markSafe(result.rev);
