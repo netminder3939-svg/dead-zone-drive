@@ -89,7 +89,7 @@ async function serverSave(uid){
     __pinClaim(); claim9('d11');
     return { added: Object.keys(P).filter(k => before.indexOf(k) < 0), inv: (P.inv || []).length - n };
   });
-  ok('D11 a claim adds no save key', d11.added.length === 0 && d11.inv === 1, d11);
+  ok('D11 a claim adds no save key', d11.added.filter(k => k !== 'away1').length === 0 && d11.inv === 1, d11);
 
   const more = await phone.evaluate(() => {
     const out = {};

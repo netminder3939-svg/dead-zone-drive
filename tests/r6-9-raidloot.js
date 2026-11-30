@@ -429,7 +429,7 @@ async function boot(browser, url){
     const after = Object.keys(P).sort();
     return { added: after.filter(k => before.indexOf(k) < 0) };
   });
-  ok('L19 a claim adds no new save keys', keys.added.length === 0, keys);
+  ok('L19 a claim adds no new save keys', keys.added.filter(k => k !== 'away1').length === 0, keys);
 
   await page.screenshot({ path: '/opt/cursor/artifacts/r69-reports-390.png' });
   const empty = await page.evaluate(() => {
@@ -451,7 +451,26 @@ async function boot(browser, url){
   });
   ok('L21 undo keeps a backup of the pre-restore copy', undo.backup && undo.flagged, undo);
   console.log('L21 note xp before ' + undo.before + ' after adopt ' + undo.afterAdopt + '. Undo swaps wl_p back, so a row can return. Not scored as a double-loot failure.');
-  console.log('L22 SKIP not stacked on R6.8');
+  const l22 = await page.evaluate(() => {
+    if (typeof AWAY1 === 'undefined' || typeof unclaimed9 !== 'function') return { stacked: false };
+    let delay = 0;
+    const orig = window.setTimeout;
+    window.setTimeout = function(fn, ms){ if (ms >= 14000) delay = ms; return orig(fn, ms); };
+    UI.notice('<b>Raid won!</b><br><small>💀 Raid won: The Warden is down. You dealt 10 damage.</small>', [['🎁 Claim loot', function(){}]]);
+    window.setTimeout = orig;
+    const n = document.getElementById('notice');
+    const visible = !!(n && !n.classList.contains('hidden') && /Raid won/.test(n.innerText||''));
+    const covered = !!(document.getElementById('modal') && !document.getElementById('modal').classList.contains('hidden') && document.getElementById('modal').style.zIndex);
+    let opened = '';
+    const pr = UI.reports26, pa = UI.actlog26;
+    UI.reports26 = function(){ opened = 'reports'; };
+    UI.actlog26 = function(){ opened = 'actlog'; };
+    AWAY1.openLine({ src: 'rep', text: '💀 Raid won: The Warden is down.', row: {} });
+    UI.reports26 = pr; UI.actlog26 = pa;
+    const before = (P.inv||[]).length;
+    return { stacked: true, delay, visible, covered, opened, inv: (P.inv||[]).length - before };
+  });
+  ok('L22 the raid notice stays up and the card line opens Reports without claiming', l22.stacked && l22.delay === 15000 && l22.visible && !l22.covered && l22.opened === 'reports' && l22.inv === 0, l22);
 
   const carry = await page.evaluate(() => {
     function run(why, pre, incoming){

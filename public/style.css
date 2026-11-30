@@ -613,3 +613,7 @@ body.night .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.55)
 .dm66{margin:8px 0 0}.dm66 .r24 b{white-space:nowrap}
 .prop66{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:#ffcf5a;border:1px solid #ffcf5a66;border-radius:6px;padding:1px 6px;margin-left:4px}
 #kitModal p{white-space:pre-line}
+/* R6.8 away card */
+.away1{display:flex;flex-direction:column;gap:8px;max-width:100%;overflow:auto}
+.away1 button,.away1 small,.away1 p{overflow-wrap:anywhere;max-width:100%}
+.away1line{text-align:left}
